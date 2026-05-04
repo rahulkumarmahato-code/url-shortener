@@ -1,0 +1,5 @@
+# Dependency folder (this is huge, never upload this)
+node_modules
+
+# Environment variables (contains your DB password/secrets)
+.env

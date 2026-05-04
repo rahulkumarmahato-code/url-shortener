@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <h1>URL Shortener</h1>
+    <div>
+        <form method="POST" action="/url">
+            <label for="url-input">Enter Your Original URL</label>
+            <input 
+                type="url" 
+                id="url-input"
+                name="url" 
+                placeholder="https://example.com" 
+                required 
+            />
+            <button type="submit">Generate Short URL</button>
+        </form>
+    </div>
+    
+    <div>
+    <% if (locals.shortId) { %>
+      <p>URL Generated:
+       <!-- Using the dynamic baseUrl from controller -->
+       <a href="/url/<%= shortId %>" id="generated-link" target="_blank">
+           <%= baseUrl %>/url/<%= shortId %>
+       </a>
+       <button onclick="copyLink()">Copy</button>
+      </p>
+    <% } %>
+    </div>
+
+    <script>
+    function copyLink() {
+      const link = document.getElementById('generated-link').href;
+      navigator.clipboard.writeText(link).then(() => {
+          alert("Copied to clipboard!");
+      }).catch(err => {
+          console.error("Failed to copy link: ", err);
+      });
+    }
+    </script>
+</body>
+</html>
